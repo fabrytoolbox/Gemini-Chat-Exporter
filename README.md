@@ -53,7 +53,10 @@ L'output verrà salvato nella stessa cartella del file di input, con il suffisso
 Il cuore dello script è una regex che riconosce i turni di conversazione nel formato di esportazione di Gemini, delimitati da User prompt: e Response:.
 
 # Regex semplificata (la versione completa gestisce anche i separatori ---)
+```powershell
 $turnPattern = '(?msi)^\s*\*?\s*(User\s+prompt|Response)\s*:\s*(.*?)(?=^\s*(?:\*?\s*User\s+prompt\s*:|Response\s*:|\Z)'
+```
+
 
 Una volta estratti i blocchi, una serie di funzioni di pulizia rimuove i marcatori Markdown e normalizza gli spazi, producendo il testo finale.
 
